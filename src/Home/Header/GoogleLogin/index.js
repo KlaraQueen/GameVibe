@@ -24,8 +24,7 @@ export default function GoogleLogin() {
   const { user, ready, busy, errorCode, toggleLogin } = useGoogleLogin();
   const text = labels[language] ?? labels.pl;
 
-  const buttonLabel =
-    !ready || busy ? text.loading : user ? text.signOut : text.signIn;
+  const buttonLabel = user ? text.signOut : text.signIn;
 
   return (
     <Account>
@@ -34,7 +33,7 @@ export default function GoogleLogin() {
         disabled={!ready || busy}
         onClick={toggleLogin}
       >
-        {buttonLabel}
+        {!ready || busy ? text.loading : buttonLabel}
       </LoginButton>
 
       {errorCode && (
