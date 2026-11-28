@@ -30,9 +30,8 @@ export const Photo = styled.img`
   object-position: center 35%;
 
   @media (max-width: 61.99rem) {
-    height: 100%;
-    min-height: 0;
-    aspect-ratio: auto;
+    align-self: center;
+    aspect-ratio: 1;
   }
 `;
 
