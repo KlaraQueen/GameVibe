@@ -11,6 +11,7 @@ import {
   Page,
   PlayPanel,
   StoreLink,
+  Toolbar,
 } from "./styled";
 
 export default function GamePage({ game }) {
@@ -28,19 +29,20 @@ export default function GamePage({ game }) {
         </DesktopGameList>
 
         <PlayPanel aria-labelledby="game-title">
-          <BackLink href="/#gry">
-            {isPolish ? "← Wróć do listy gier" : "← Back to games"}
-          </BackLink>
+          <Toolbar>
+            <BackLink href="/#gry">
+              {isPolish ? "← Lista gier" : "← All games"}
+            </BackLink>
+
+            {playStoreUrl && (
+              <StoreLink as="a" href={playStoreUrl}>
+                {isPolish ? "Pobierz z Google Play" : "Get it on Google Play"}
+              </StoreLink>
+            )}
+          </Toolbar>
 
           <GameTitle id="game-title">{title}</GameTitle>
-
           <GameFrame src={webUrl} title={title} allowFullScreen />
-
-          {playStoreUrl && (
-            <StoreLink as="a" href={playStoreUrl}>
-              {isPolish ? "Pobierz z Google Play" : "Get it on Google Play"}
-            </StoreLink>
-          )}
         </PlayPanel>
 
         <AdSlot />

@@ -1,7 +1,8 @@
 import styled from "styled-components";
 
 export const CardLink = styled.a`
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   overflow: hidden;
   border: 1px solid ${({ theme }) => theme.colors.border};
@@ -9,14 +10,15 @@ export const CardLink = styled.a`
   background: ${({ theme }) => theme.colors.surface};
   color: ${({ theme }) => theme.colors.text};
   text-decoration: none;
-  box-shadow: 0 3px 12px rgb(25 27 31 / 6%);
+  box-shadow: 0 2px 10px rgb(25 27 31 / 6%);
 
   &:hover {
     border-color: ${({ theme }) => theme.colors.muted};
   }
 
-  @media (min-width: 36rem) and (max-width: 61.99rem) {
-    max-width: 24rem;
+  @media (max-width: 61.99rem) {
+    grid-template-columns: ${({ $hasPhoto }) =>
+      $hasPhoto ? "clamp(5rem, 26vw, 9rem) minmax(0, 1fr)" : "minmax(0, 1fr)"};
   }
 `;
 
@@ -26,40 +28,35 @@ export const Photo = styled.img`
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: center 35%;
-  background: ${({ theme }) => theme.colors.background};
+
+  @media (max-width: 61.99rem) {
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
 `;
 
 export const Details = styled.div`
   display: grid;
+  align-content: center;
   justify-items: start;
-  gap: 0.35rem;
-  padding: 0.85rem;
-`;
-
-export const SupportLabel = styled.span`
-  color: ${({ theme }) => theme.colors.muted};
-  font-size: 0.75rem;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: clamp(0.65rem, 2vw, 0.95rem);
 `;
 
 export const CardTitle = styled.h3`
   margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.2;
+  font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+  font-weight: 750;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 `;
 
 export const LinkLabel = styled.span`
-  display: inline-flex;
-  align-items: center;
-  min-height: 34px;
-  margin-top: 0.25rem;
-  padding: 0.3rem 0.65rem;
-  border-radius: 8px;
-  background: ${({ theme }) => theme.colors.accent};
-  color: ${({ theme }) => theme.colors.accentText};
+  color: ${({ theme }) => theme.colors.accent};
   font-size: 0.8rem;
   font-weight: 700;
-
-  ${CardLink}:hover & {
-    background: ${({ theme }) => theme.colors.accentHover};
-  }
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 `;

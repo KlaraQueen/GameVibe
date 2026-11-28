@@ -45,7 +45,7 @@ export const Board = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: 1rem;
+  gap: 0.75rem;
   margin-top: 0.35rem;
 
   @media (min-width: 62rem) {
@@ -70,14 +70,22 @@ export const PlayPanel = styled.section`
   min-width: 0;
 `;
 
+export const Toolbar = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 0.75rem;
+  row-gap: 0.15rem;
+`;
+
 export const BackLink = styled.a`
   display: inline-flex;
   align-items: center;
-  justify-self: start;
-  min-height: 36px;
+  min-height: 44px;
   color: ${({ theme }) => theme.colors.muted};
-  font-size: 0.82rem;
-  font-weight: 650;
+  font-size: 0.8rem;
+  font-weight: 700;
   text-decoration: none;
 
   &:hover {
@@ -86,11 +94,26 @@ export const BackLink = styled.a`
   }
 `;
 
+export const StoreLink = styled(Button)`
+  max-width: 100%;
+  padding: 0.25rem 0.65rem;
+  border-color: ${({ theme }) => theme.colors.border};
+  background: ${({ theme }) => theme.colors.surface};
+  color: ${({ theme }) => theme.colors.text};
+  font-size: 0.8rem;
+  line-height: 1.2;
+
+  &:hover {
+    background: ${({ theme }) => theme.colors.background};
+  }
+`;
+
 export const GameTitle = styled.h2`
   margin: 0 0 0.25rem;
-  font-size: clamp(1.3rem, 4.5vw, 2rem);
-  line-height: 1.1;
+  font-size: clamp(1.25rem, 4.5vw, 2rem);
+  line-height: 1.15;
   letter-spacing: -0.035em;
+  text-align: center;
   overflow-wrap: anywhere;
 `;
 
@@ -102,18 +125,4 @@ export const GameFrame = styled.iframe`
   border: 0;
   border-radius: ${({ theme }) => theme.radii.button};
   background: #082b30;
-`;
-
-export const StoreLink = styled(Button)`
-  justify-self: start;
-  margin-top: 0.3rem;
-  padding: 0.25rem 0.65rem;
-  border-color: ${({ theme }) => theme.colors.border};
-  background: ${({ theme }) => theme.colors.surface};
-  color: ${({ theme }) => theme.colors.text};
-  font-size: 0.8rem;
-
-  &:hover {
-    background: ${({ theme }) => theme.colors.background};
-  }
 `;
