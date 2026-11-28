@@ -1,4 +1,6 @@
 import { useLanguage } from "../../Language";
+import GoogleLogin from "./GoogleLogin";
+import HeaderActions from "./HeaderActions";
 import LanguagePicker from "./LanguagePicker";
 import {
   Brand,
@@ -24,7 +26,10 @@ export default function Header() {
         <BrandTagline>{text.tagline}</BrandTagline>
       </Brand>
 
-      <LanguagePicker />
+      <HeaderActions>
+        <LanguagePicker />
+        <GoogleLogin />
+      </HeaderActions>
     </HeaderBar>
   );
 }
