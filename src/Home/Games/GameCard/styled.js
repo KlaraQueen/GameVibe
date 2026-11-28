@@ -1,56 +1,89 @@
 import styled from "styled-components";
 
 export const Card = styled.li`
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
   min-width: 0;
-  padding: clamp(1rem, 4vw, 1.4rem);
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: 18px;
-  background: ${({ theme }) => theme.colors.surface};
-  box-shadow: 0 3px 10px rgb(25 27 31 / 5%);
+  max-width: 32rem;
+`;
 
-  & > a {
-    margin-top: auto;
+export const CoverImage = styled.img`
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+`;
+
+export const PlayLabel = styled.span`
+  flex-shrink: 0;
+  color: ${({ theme }) => theme.colors.accent};
+  font-size: 0.85rem;
+  font-weight: 750;
+`;
+
+export const CardLink = styled.a`
+  display: block;
+  overflow: hidden;
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: ${({ theme }) => theme.radii.card};
+  background: ${({ theme }) => theme.colors.surface};
+  box-shadow: ${({ theme }) => theme.shadows.card};
+  text-decoration: none;
+
+  &:focus-visible {
+    border-color: ${({ theme }) => theme.colors.accent};
   }
 
-  @media (max-width: 360px) {
-    & > a {
-      width: 100%;
+  @media (hover: hover) {
+    &:hover {
+      border-color: ${({ theme }) => theme.colors.accent};
+      background: ${({ theme }) => theme.colors.surfaceRaised};
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    transition:
+      transform 160ms ease,
+      border-color 160ms ease;
+
+    ${CoverImage} {
+      transition: transform 240ms ease;
+    }
+
+    &:hover {
+      transform: translateY(-4px);
+    }
+
+    &:hover ${CoverImage} {
+      transform: scale(1.045);
     }
   }
 `;
 
-export const Icon = styled.span`
+export const Cover = styled.div`
   display: grid;
   place-items: center;
-  inline-size: 48px;
-  block-size: 48px;
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: 12px;
-  background: linear-gradient(
-    145deg,
-    ${({ theme }) => theme.colors.surface},
-    ${({ theme }) => theme.colors.background}
-  );
-  font-size: 1.5rem;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, #665043, #403941);
+`;
+
+export const FallbackIcon = styled.span`
+  font-size: clamp(2.5rem, 9vw, 4.5rem);
   line-height: 1;
 `;
 
-export const Title = styled.h3`
-  margin: 0.85rem 0 0;
-  color: ${({ theme }) => theme.colors.text};
-  font-size: 1.2rem;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
-  overflow-wrap: anywhere;
+export const Details = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding: 0.75rem 0.9rem;
 `;
 
-export const Description = styled.p`
-  margin: 0.4rem 0 1rem;
-  color: ${({ theme }) => theme.colors.muted};
-  font-size: 0.95rem;
-  line-height: 1.5;
+export const Title = styled.h3`
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(1rem, 3vw, 1.2rem);
+  line-height: 1.2;
   overflow-wrap: anywhere;
 `;

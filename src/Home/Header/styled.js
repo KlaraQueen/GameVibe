@@ -5,18 +5,20 @@ export const HeaderBar = styled.header`
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.85rem 1rem;
+  gap: 0.65rem 1rem;
   min-width: 0;
-  padding-block: 0.75rem 1rem;
-  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
+  padding: 0.7rem clamp(0.75rem, 2.5vw, 1.2rem);
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: ${({ theme }) => theme.radii.card};
+  background: ${({ theme }) => theme.colors.surface};
+  box-shadow: ${({ theme }) => theme.shadows.panel};
 `;
 
 export const Brand = styled.div`
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  column-gap: 0.65rem;
-  row-gap: 0.35rem;
+  gap: 0.15rem 0.65rem;
   min-width: 0;
 `;
 
@@ -24,37 +26,26 @@ export const BrandMark = styled.span`
   display: grid;
   grid-row: span 2;
   place-items: center;
-  inline-size: clamp(2.25rem, 7vw, 2.75rem);
+  inline-size: clamp(2.1rem, 6vw, 2.6rem);
   aspect-ratio: 1;
-  border-radius: ${({ theme }) => theme.radii.button};
-  background:
-    linear-gradient(145deg, rgb(255 255 255 / 26%), transparent 52%),
-    linear-gradient(
-      165deg,
-      ${({ theme }) => theme.colors.accent},
-      ${({ theme }) => theme.colors.accentHover}
-    );
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 45%),
-    0 3px 8px rgb(25 27 31 / 18%);
-  color: ${({ theme }) => theme.colors.accentText};
+  border-radius: 12px;
+  background: ${({ theme }) => theme.colors.accent};
+  color: ${({ theme }) => theme.colors.brandInk};
 
   &::before {
     content: "";
-    inline-size: 0;
-    block-size: 0;
-    margin-inline-start: 0.15rem;
-    border-block: 0.42rem solid transparent;
-    border-inline-start: 0.65rem solid currentColor;
+    margin-inline-start: 0.12rem;
+    border-block: 0.35rem solid transparent;
+    border-inline-start: 0.55rem solid currentColor;
   }
 `;
 
 export const BrandName = styled.h1`
   margin: 0;
-  font-size: clamp(1.6rem, 6vw, 2.4rem);
-  font-weight: 850;
-  line-height: 1.05;
-  letter-spacing: -0.055em;
+  font-size: clamp(1.35rem, 4vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
 `;
 
 export const BrandVibe = styled.span`
@@ -62,22 +53,8 @@ export const BrandVibe = styled.span`
 `;
 
 export const BrandTagline = styled.p`
-  justify-self: start;
   margin: 0;
-  color: ${({ theme }) => theme.colors.accent};
-  font-size: clamp(0.95rem, 3.5vw, 1.2rem);
-  font-weight: 750;
-  font-style: italic;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-
-  &::after {
-    content: "";
-    display: block;
-    width: 2rem;
-    height: 2px;
-    margin-top: 0.35rem;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #737b87, transparent);
-  }
+  color: ${({ theme }) => theme.colors.muted};
+  font-size: 0.78rem;
+  line-height: 1.3;
 `;

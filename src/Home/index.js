@@ -1,14 +1,22 @@
 import Games from "./Games";
 import Header from "./Header";
 import Info from "./Info";
-import { HomePanel } from "./styled";
+import Sidebar from "./Sidebar";
+import { Content, HomeLayout, HomePanel } from "./styled";
 
 export default function Home() {
   return (
-    <HomePanel>
+    <HomeLayout>
       <Header />
-      <Games />
-      <Info />
-    </HomePanel>
+
+      <HomePanel>
+        <Sidebar />
+
+        <Content>
+          <Games />
+          <Info />
+        </Content>
+      </HomePanel>
+    </HomeLayout>
   );
 }

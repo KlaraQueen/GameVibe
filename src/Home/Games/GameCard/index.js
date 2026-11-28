@@ -1,19 +1,35 @@
-import Button from "../../../components/Button";
 import { useLanguage } from "../../../Language";
-import { Card, Description, Title } from "./styled";
+import {
+  Card,
+  CardLink,
+  Cover,
+  CoverImage,
+  Details,
+  FallbackIcon,
+  PlayLabel,
+  Title,
+} from "./styled";
 
 export default function GameCard({ game }) {
   const { language } = useLanguage();
-  const { id, title, description } = game;
+  const { id, title, emoji, coverImage } = game;
 
   return (
     <Card>
-      <Title>{title}</Title>
-      <Description>{description[language] ?? description.pl}</Description>
+      <CardLink href={`/${id}/`}>
+        <Cover>
+          {coverImage ? (
+            <CoverImage src={coverImage} alt="" />
+          ) : (
+            <FallbackIcon aria-hidden="true">{emoji}</FallbackIcon>
+          )}
+        </Cover>
 
-      <Button as="a" href={`/${id}/`}>
-        {language === "pl" ? "Zagraj" : "Play"}
-      </Button>
+        <Details>
+          <Title>{title}</Title>
+          <PlayLabel>{language === "pl" ? "Zagraj →" : "Play →"}</PlayLabel>
+        </Details>
+      </CardLink>
     </Card>
   );
 }

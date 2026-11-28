@@ -9,9 +9,11 @@ const GlobalStyle = createGlobalStyle`
 
   html {
     color-scheme: dark;
+    background: ${({ theme }) => theme.colors.background};
   }
 
   body {
+    min-height: 100vh;
     margin: 0;
     background: ${({ theme }) => theme.colors.background};
     color: ${({ theme }) => theme.colors.text};
@@ -29,7 +31,7 @@ const GlobalStyle = createGlobalStyle`
 
   :focus-visible {
     outline: 2px solid ${({ theme }) => theme.colors.accent};
-    outline-offset: 4px;
+    outline-offset: 3px;
   }
 `;
 
