@@ -5,12 +5,12 @@ import GameList from "./GameList";
 import {
   BackLink,
   Board,
+  DesktopGameList,
   GameFrame,
   GameTitle,
   Page,
   PlayPanel,
   StoreLink,
-  Toolbar,
 } from "./styled";
 
 export default function GamePage({ game }) {
@@ -22,15 +22,18 @@ export default function GamePage({ game }) {
     <Page>
       <Header />
 
-      <Toolbar>
-        <BackLink href="/#gry">{isPolish ? "← Gry" : "← Games"}</BackLink>
-        <GameTitle>{title}</GameTitle>
-      </Toolbar>
-
       <Board>
-        <GameList currentGameId={id} />
+        <DesktopGameList>
+          <GameList currentGameId={id} />
+        </DesktopGameList>
 
-        <PlayPanel>
+        <PlayPanel aria-labelledby="game-title">
+          <BackLink href="/#gry">
+            {isPolish ? "← Wróć do listy gier" : "← Back to games"}
+          </BackLink>
+
+          <GameTitle id="game-title">{title}</GameTitle>
+
           <GameFrame src={webUrl} title={title} allowFullScreen />
 
           {playStoreUrl && (

@@ -8,26 +8,26 @@ import {
 } from "../Home/Header/styled";
 
 export const Page = styled.main`
-  width: min(calc(100% - 1rem), 90rem);
+  width: min(calc(100% - 1.25rem), 90rem);
   margin-inline: auto;
   padding-bottom: 1.5rem;
 
   @media (max-width: 600px) {
     & > ${HeaderBar} {
-      gap: 0.4rem 0.65rem;
+      gap: 0.35rem 0.65rem;
       padding-block: 0.35rem;
     }
 
     ${BrandMark} {
-      inline-size: 1.8rem;
+      inline-size: 1.75rem;
     }
 
     ${BrandName} {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
     }
 
     ${BrandTagline} {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
     }
 
     ${BrandTagline}::after {
@@ -35,75 +35,83 @@ export const Page = styled.main`
     }
 
     & > ${HeaderBar} select {
-      padding-block: 0.2rem;
-      padding-inline: 0.45rem;
+      padding: 0.2rem 0.4rem;
       font-size: 0.8rem;
     }
   }
-`;
-
-export const Toolbar = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin-block: 0.35rem 0.5rem;
-`;
-
-export const BackLink = styled.a`
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  min-height: 44px;
-  padding-inline: 0.35rem;
-  color: ${({ theme }) => theme.colors.muted};
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-underline-offset: 0.2em;
-`;
-
-export const GameTitle = styled.h2`
-  min-width: 0;
-  margin: 0;
-  font-size: clamp(1rem, 3.8vw, 1.6rem);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
 `;
 
 export const Board = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: 0.5rem;
+  gap: 1rem;
+  margin-top: 0.35rem;
 
   @media (min-width: 62rem) {
-    grid-template-columns: minmax(9rem, 1fr) minmax(0, 4fr) minmax(11rem, 1fr);
-    gap: 0.85rem;
+    grid-template-columns: minmax(9rem, 1fr) minmax(0, 4fr) minmax(12rem, 1.2fr);
+    gap: 1rem;
+    margin-top: 1rem;
   }
 `;
 
-export const PlayPanel = styled.div`
+export const DesktopGameList = styled.div`
+  display: none;
+  min-width: 0;
+
+  @media (min-width: 62rem) {
+    display: block;
+  }
+`;
+
+export const PlayPanel = styled.section`
   display: grid;
-  justify-items: start;
   gap: 0.4rem;
   min-width: 0;
+`;
+
+export const BackLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 36px;
+  color: ${({ theme }) => theme.colors.muted};
+  font-size: 0.82rem;
+  font-weight: 650;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+`;
+
+export const GameTitle = styled.h2`
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.3rem, 4.5vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
 `;
 
 export const GameFrame = styled.iframe`
   display: block;
   width: 100%;
-  height: clamp(26rem, 76vh, 54rem);
-  height: clamp(26rem, 76svh, 54rem);
+  height: clamp(30rem, 78vh, 54rem);
+  height: clamp(30rem, 78svh, 54rem);
   border: 0;
   border-radius: ${({ theme }) => theme.radii.button};
   background: #082b30;
 `;
 
 export const StoreLink = styled(Button)`
-  padding: 0.35rem 0.7rem;
+  justify-self: start;
+  margin-top: 0.3rem;
+  padding: 0.25rem 0.65rem;
   border-color: ${({ theme }) => theme.colors.border};
   background: ${({ theme }) => theme.colors.surface};
   color: ${({ theme }) => theme.colors.text};
-  font-size: 0.82rem;
+  font-size: 0.8rem;
 
   &:hover {
     background: ${({ theme }) => theme.colors.background};
