@@ -27,7 +27,7 @@ jobs:
 
       - name: Zbuduj stronę
         run: |
-          npm ci
+          npm install
           npm run build
 
       - name: Zainstaluj klienta FTPS
