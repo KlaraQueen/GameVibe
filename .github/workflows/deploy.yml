@@ -30,6 +30,16 @@ jobs:
           npm install
           npm run build
 
+      - name: Sprawdź pliki polityki prywatności
+        run: |
+          for file in index.html style.css; do
+            path="build/polityka-prywatnosci/$file"
+            if [[ ! -s "$path" ]]; then
+              echo "Brakuje pliku: $path"
+              exit 1
+            fi
+          done
+
       - name: Zainstaluj klienta FTPS
         run: sudo apt-get update && sudo apt-get install -y lftp
 
@@ -39,13 +49,30 @@ jobs:
           FTP_USER: ${{ secrets.FTP_USER }}
           LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          lftp --env-password -u "$FTP_USER" "ftp://$FTP_HOST:21" <<'LFTP'
+          host=$(printf '%s' "$FTP_HOST" | tr -d '\r\n')
+          user=$(printf '%s' "$FTP_USER" | tr -d '\r\n')
+
+          if [[ ! "$host" =~ ^[a-zA-Z0-9.-]+$ ]]; then
+            echo "FTP_HOST musi zawierać samą nazwę serwera."
+            exit 1
+          fi
+
+          if [[ ! "$user" =~ ^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+$ ]]; then
+            echo "FTP_USER musi zawierać pełny login konta FTP."
+            exit 1
+          fi
+
+          lftp <<LFTP
           set cmd:fail-exit yes
           set ftp:ssl-force yes
           set ftp:ssl-protect-data yes
           set ssl:verify-certificate yes
           set net:max-retries 2
+          open --env-password -p 21 -u "$user" "$host"
           mirror --reverse --exclude-glob index.html build/ ./
+          mkdir -p polityka-prywatnosci
+          put build/polityka-prywatnosci/style.css -o polityka-prywatnosci/style.css
+          put build/polityka-prywatnosci/index.html -o polityka-prywatnosci/index.html
           put build/index.html -o index.html
           bye
           LFTP
