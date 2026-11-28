@@ -1,7 +1,7 @@
 import { useLanguage } from "../../Language";
-import GoogleLogin from "./GoogleLogin";
 import HeaderActions from "./HeaderActions";
 import LanguagePicker from "./LanguagePicker";
+import Login from "./Login";
 import {
   Brand,
   BrandMark,
@@ -18,17 +18,15 @@ export default function Header() {
     <HeaderBar>
       <Brand>
         <BrandMark aria-hidden="true" />
-
         <BrandName>
           Game<BrandVibe>Vibe</BrandVibe>
         </BrandName>
-
         <BrandTagline>{text.tagline}</BrandTagline>
       </Brand>
 
       <HeaderActions>
         <LanguagePicker />
-        <GoogleLogin />
+        <Login />
       </HeaderActions>
     </HeaderBar>
   );
