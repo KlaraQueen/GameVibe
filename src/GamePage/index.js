@@ -1,9 +1,17 @@
-import Button from "../components/Button";
 import Header from "../Home/Header";
 import { useLanguage } from "../Language";
 import AdSlot from "./AdSlot";
 import GameList from "./GameList";
-import { Board, GameFrame, GameTitle, Page, Toolbar } from "./styled";
+import {
+  BackLink,
+  Board,
+  GameFrame,
+  GameTitle,
+  Page,
+  PlayPanel,
+  StoreLink,
+  Toolbar,
+} from "./styled";
 
 export default function GamePage({ game }) {
   const { language } = useLanguage();
@@ -15,22 +23,23 @@ export default function GamePage({ game }) {
       <Header />
 
       <Toolbar>
-        <Button as="a" href="/#gry">
-          {isPolish ? "← Wszystkie gry" : "← All games"}
-        </Button>
-
+        <BackLink href="/#gry">{isPolish ? "← Gry" : "← Games"}</BackLink>
         <GameTitle>{title}</GameTitle>
-
-        {playStoreUrl && (
-          <Button as="a" href={playStoreUrl}>
-            {isPolish ? "Pobierz z Google Play" : "Get it on Google Play"}
-          </Button>
-        )}
       </Toolbar>
 
       <Board>
         <GameList currentGameId={id} />
-        <GameFrame src={webUrl} title={title} allowFullScreen />
+
+        <PlayPanel>
+          <GameFrame src={webUrl} title={title} allowFullScreen />
+
+          {playStoreUrl && (
+            <StoreLink as="a" href={playStoreUrl}>
+              {isPolish ? "Pobierz z Google Play" : "Get it on Google Play"}
+            </StoreLink>
+          )}
+        </PlayPanel>
+
         <AdSlot />
       </Board>
     </Page>
