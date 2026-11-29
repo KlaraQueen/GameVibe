@@ -1,15 +1,16 @@
+import gamePageLabels from "../data/gamePageLabels";
 import Header from "../Home/Header";
 import { useLanguage } from "../Language";
 import AdSlot from "./AdSlot";
 import FullscreenGame from "./FullscreenGame";
-import GameList from "./GameList";
+import NextGames from "./NextGames";
 import {
   BackLink,
   Board,
-  DesktopGameList,
   DownloadBar,
   DownloadIcon,
   GameFrame,
+  GameHeading,
   GameTitle,
   Page,
   PlayPanel,
@@ -19,27 +20,23 @@ import {
 
 export default function GamePage({ game }) {
   const { language } = useLanguage();
+  const text = gamePageLabels[language] ?? gamePageLabels.pl;
   const { id, title, webUrl, playStoreUrl } = game;
-  const isEnglish = language === "en";
 
   return (
     <Page>
       <Header />
 
       <Board>
-        <Sidebar>
-          <BackLink href="/#gry">
-            <span aria-hidden="true">←</span>
-            {isEnglish ? "All games" : "Lista gier"}
-          </BackLink>
-
-          <DesktopGameList>
-            <GameList currentGameId={id} />
-          </DesktopGameList>
-        </Sidebar>
-
         <PlayPanel aria-labelledby="game-title">
-          <GameTitle id="game-title">{title}</GameTitle>
+          <GameHeading>
+            <BackLink href="/#gry">
+              <span aria-hidden="true">←</span>
+              {text.back}
+            </BackLink>
+
+            <GameTitle id="game-title">{title}</GameTitle>
+          </GameHeading>
 
           <FullscreenGame language={language}>
             <GameFrame src={webUrl} title={title} allowFullScreen />
@@ -49,13 +46,16 @@ export default function GamePage({ game }) {
             <DownloadBar>
               <StoreLink href={playStoreUrl}>
                 <DownloadIcon aria-hidden="true">↓</DownloadIcon>
-                {isEnglish ? "Get it on Google Play" : "Pobierz z Google Play"}
+                {text.download}
               </StoreLink>
             </DownloadBar>
           )}
         </PlayPanel>
 
-        <AdSlot />
+        <Sidebar>
+          <AdSlot />
+          <NextGames currentGameId={id} title={text.nextGames} />
+        </Sidebar>
       </Board>
     </Page>
   );
