@@ -16,7 +16,7 @@ export default function Header() {
 
   return (
     <HeaderBar>
-      <Brand>
+      <Brand as="a" href="/" aria-label="GameVibe">
         <BrandMark aria-hidden="true" />
         <BrandName>
           Game<BrandVibe>Vibe</BrandVibe>

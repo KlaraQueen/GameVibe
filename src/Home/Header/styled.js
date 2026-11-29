@@ -15,6 +15,8 @@ export const HeaderBar = styled.header`
 `;
 
 export const Brand = styled.div`
+  color: inherit;
+  text-decoration: none;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
