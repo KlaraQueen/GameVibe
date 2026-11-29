@@ -7,46 +7,52 @@ import {
   BackLink,
   Board,
   DesktopGameList,
+  DownloadBar,
+  DownloadIcon,
   GameFrame,
   GameTitle,
   Page,
   PlayPanel,
+  Sidebar,
   StoreLink,
-  Toolbar,
 } from "./styled";
 
 export default function GamePage({ game }) {
   const { language } = useLanguage();
   const { id, title, webUrl, playStoreUrl } = game;
-  const isPolish = language === "pl";
+  const isEnglish = language === "en";
 
   return (
     <Page>
       <Header />
 
       <Board>
-        <DesktopGameList>
-          <GameList currentGameId={id} />
-        </DesktopGameList>
+        <Sidebar>
+          <BackLink href="/#gry">
+            <span aria-hidden="true">←</span>
+            {isEnglish ? "All games" : "Lista gier"}
+          </BackLink>
+
+          <DesktopGameList>
+            <GameList currentGameId={id} />
+          </DesktopGameList>
+        </Sidebar>
 
         <PlayPanel aria-labelledby="game-title">
-          <Toolbar>
-            <BackLink href="/#gry">
-              {isPolish ? "← Lista gier" : "← All games"}
-            </BackLink>
-
-            {playStoreUrl && (
-              <StoreLink as="a" href={playStoreUrl}>
-                {isPolish ? "Pobierz z Google Play" : "Get it on Google Play"}
-              </StoreLink>
-            )}
-          </Toolbar>
-
           <GameTitle id="game-title">{title}</GameTitle>
 
           <FullscreenGame language={language}>
             <GameFrame src={webUrl} title={title} allowFullScreen />
           </FullscreenGame>
+
+          {playStoreUrl && (
+            <DownloadBar>
+              <StoreLink href={playStoreUrl}>
+                <DownloadIcon aria-hidden="true">↓</DownloadIcon>
+                {isEnglish ? "Get it on Google Play" : "Pobierz z Google Play"}
+              </StoreLink>
+            </DownloadBar>
+          )}
         </PlayPanel>
 
         <AdSlot />
