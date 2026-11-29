@@ -1,11 +1,10 @@
 import styled from "styled-components";
 
 export const GameFrame = styled.div`
+  position: relative;
   min-width: 0;
 
   &:fullscreen {
-    display: flex;
-    flex-direction: column;
     width: 100%;
     height: 100%;
     background: #20242c;
@@ -13,7 +12,6 @@ export const GameFrame = styled.div`
 
   &:fullscreen > iframe {
     display: block;
-    flex: 1 1 0;
     width: 100%;
     height: 100%;
     min-height: 0;
@@ -25,41 +23,40 @@ export const GameFrame = styled.div`
 `;
 
 export const Controls = styled.div`
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 10px;
   display: none;
+  max-width: calc(100% - 20px);
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 6px;
 
   @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
     display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 8px 12px;
-    padding: 8px 0;
   }
 
   ${GameFrame}:fullscreen & {
     display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 8px 12px;
-    padding: 8px 12px;
-    color: #fff;
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
   }
 `;
 
 export const FullscreenButton = styled.button`
   min-height: 36px;
-  padding: 6px 12px;
-  border: 1px solid #667181;
-  border-radius: 10px;
-  background: #394352;
+  padding: 6px 10px;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 9px;
+  background: rgb(32 36 44 / 90%);
   color: #fff;
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   cursor: pointer;
 
   &:hover {
-    background: #4b586a;
+    background: #394352;
   }
 
   &:focus-visible {
@@ -69,5 +66,10 @@ export const FullscreenButton = styled.button`
 `;
 
 export const Notice = styled.span`
-  font-size: 0.875rem;
+  max-width: 240px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: #20242c;
+  color: #fff;
+  font-size: 0.8125rem;
 `;
