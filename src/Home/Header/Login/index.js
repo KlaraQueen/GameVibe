@@ -1,9 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react";
+import loginLabels from "../../../data/loginLabels";
 import { useLanguage } from "../../../Language";
 import EmailLogin from "./EmailLogin";
-import useGoogleLogin from "./GoogleLogin/useGoogleLogin";
 import EmailVerification from "./EmailVerification";
-import labels from "./labels";
+import useGoogleLogin from "./GoogleLogin/useGoogleLogin";
 import {
   Account,
   CloseButton,
@@ -23,8 +23,7 @@ export default function Login() {
   const dialogRef = useRef(null);
   const dialogId = useId();
   const titleId = `${dialogId}-title`;
-  const text = labels[language] ?? labels.pl;
-  const isPolish = language === "pl";
+  const text = loginLabels[language] ?? loginLabels.pl;
 
   useEffect(() => {
     if (user && dialogRef.current?.open) {
@@ -32,31 +31,32 @@ export default function Login() {
     }
   }, [user]);
 
-  function handleAccountClick() {
-    if (user) {
-      void toggleLogin();
-      return;
-    }
-
+  function openLogin() {
     setEmailSelected(false);
-    dialogRef.current.showModal();
+    dialogRef.current?.showModal();
   }
 
   const errorMessage =
     errorCode === "auth/popup-blocked" ? text.blocked : text.error;
-  const accountLabel = user ? text.signOut : text.open;
 
   return (
     <Account>
-      <LoginButton
-        type="button"
-        disabled={!ready || busy}
-        aria-haspopup={user ? undefined : "dialog"}
-        aria-controls={user ? undefined : dialogId}
-        onClick={handleAccountClick}
-      >
-        {!ready || busy ? text.loading : accountLabel}
-      </LoginButton>
+      {user ? (
+        <LoginButton as="a" href="/konto/">
+          {text.account}
+        </LoginButton>
+      ) : (
+        <LoginButton
+          type="button"
+          disabled={!ready || busy}
+          aria-haspopup="dialog"
+          aria-controls={dialogId}
+          onClick={openLogin}
+        >
+          {!ready || busy ? text.loading : text.open}
+        </LoginButton>
+      )}
+
       {user && <EmailVerification key={user.uid} user={user} />}
 
       {user && errorCode && (
@@ -74,7 +74,7 @@ export default function Login() {
           <CloseButton
             type="button"
             aria-label={text.close}
-            onClick={() => dialogRef.current.close()}
+            onClick={() => dialogRef.current?.close()}
           >
             ×
           </CloseButton>
@@ -93,7 +93,7 @@ export default function Login() {
               disabled={busy}
               onClick={() => setEmailSelected(true)}
             >
-              {isPolish ? "Zaloguj się e-mailem" : "Sign in with email"}
+              {text.emailSignIn}
             </ProviderButton>
 
             {!user && errorCode && (
