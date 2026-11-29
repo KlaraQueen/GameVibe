@@ -1,6 +1,7 @@
 import Header from "../Home/Header";
 import { useLanguage } from "../Language";
 import AdSlot from "./AdSlot";
+import FullscreenGame from "./FullscreenGame";
 import GameList from "./GameList";
 import {
   BackLink,
@@ -42,7 +43,10 @@ export default function GamePage({ game }) {
           </Toolbar>
 
           <GameTitle id="game-title">{title}</GameTitle>
-          <GameFrame src={webUrl} title={title} allowFullScreen />
+
+          <FullscreenGame language={language}>
+            <GameFrame src={webUrl} title={title} allowFullScreen />
+          </FullscreenGame>
         </PlayPanel>
 
         <AdSlot />
