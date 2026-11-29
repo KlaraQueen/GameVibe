@@ -29,6 +29,21 @@ export const Description = styled.p`
   line-height: 1.55;
 `;
 
+export const Views = styled.p`
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 2px 0 0;
+  color: ${({ theme }) => theme.colors.muted};
+  font-size: 0.875rem;
+
+  > strong {
+    color: ${({ theme }) => theme.colors.accent};
+    font-variant-numeric: tabular-nums;
+  }
+`;
+
 export const Actions = styled.div`
   display: flex;
   flex-wrap: wrap;
@@ -36,35 +51,25 @@ export const Actions = styled.div`
   margin-top: 4px;
 `;
 
-export const BackLink = styled.a`
+export const StoreLink = styled.a`
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 42px;
   padding: 6px 12px;
-  border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: 10px;
-  color: inherit;
+  background: ${({ theme }) => theme.colors.accent};
+  color: ${({ theme }) => theme.colors.brandInk};
   font-size: 0.875rem;
   font-weight: 700;
   text-decoration: none;
 
   &:hover {
-    border-color: ${({ theme }) => theme.colors.accent};
+    filter: brightness(1.07);
   }
 
   &:focus-visible {
     outline: 2px solid ${({ theme }) => theme.colors.accent};
     outline-offset: 3px;
-  }
-`;
-
-export const StoreLink = styled(BackLink)`
-  border-color: transparent;
-  background: ${({ theme }) => theme.colors.accent};
-  color: ${({ theme }) => theme.colors.brandInk};
-
-  &:hover {
-    filter: brightness(1.07);
   }
 `;

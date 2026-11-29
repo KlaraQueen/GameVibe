@@ -1,20 +1,21 @@
 import {
   Actions,
-  BackLink,
   Description,
   Details,
   GameTitle,
   StoreLink,
+  Views,
   Year,
 } from "./styled";
 
-export default function GameDetails({ game, language, text }) {
+export default function GameDetails({ game, language, text, views }) {
   const { title, year, about, description, playStoreUrl } = game;
   const summary =
     about?.[language] ??
     description?.[language] ??
     about?.pl ??
     description?.pl;
+  const locale = language === "en" ? "en-GB" : "pl-PL";
 
   return (
     <Details aria-labelledby="game-title">
@@ -28,19 +29,19 @@ export default function GameDetails({ game, language, text }) {
 
       {summary && <Description>{summary}</Description>}
 
-      <Actions>
-        {playStoreUrl && (
+      <Views>
+        {text.views}
+        <strong>{views == null ? "—" : views.toLocaleString(locale)}</strong>
+      </Views>
+
+      {playStoreUrl && (
+        <Actions>
           <StoreLink href={playStoreUrl}>
             <span aria-hidden="true">↓</span>
             {text.download}
           </StoreLink>
-        )}
-
-        <BackLink href="/#gry">
-          <span aria-hidden="true">←</span>
-          {text.back}
-        </BackLink>
-      </Actions>
+        </Actions>
+      )}
     </Details>
   );
 }

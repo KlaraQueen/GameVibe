@@ -1,17 +1,17 @@
 const gamePageLabels = {
   pl: {
-    back: "Lista gier",
     download: "Pobierz z Google Play",
     games: "Gry GameVibe",
     current: "Teraz grasz",
     year: "Rok powstania",
+    views: "Wyświetlenia gry",
   },
   en: {
-    back: "All games",
     download: "Get it on Google Play",
     games: "GameVibe games",
     current: "Now playing",
     year: "Year created",
+    views: "Game views",
   },
 };
 
