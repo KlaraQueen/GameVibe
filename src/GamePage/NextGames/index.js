@@ -9,33 +9,38 @@ import {
   NextGamesTitle,
 } from "./styled";
 
-export default function NextGames({ currentGameId, title }) {
-  const recommendations = games
-    .filter(({ id }) => id !== currentGameId)
-    .slice(0, 6);
-
-  if (recommendations.length === 0) return null;
+export default function NextGames({ currentGameId, text }) {
+  if (games.length === 0) return null;
 
   return (
-    <NextGamesSection aria-labelledby="next-games-title">
-      <NextGamesTitle id="next-games-title">{title}</NextGamesTitle>
+    <NextGamesSection aria-labelledby="game-list-title">
+      <NextGamesTitle id="game-list-title">{text.games}</NextGamesTitle>
 
       <NextGamesGrid>
-        {recommendations.map(({ id, title: gameTitle, coverImage, emoji }) => (
-          <li key={id}>
-            <GameCard href={`/${id}/`}>
-              {coverImage ? (
-                <Cover src={coverImage} alt="" loading="lazy" />
-              ) : (
-                <CoverPlaceholder aria-hidden="true">
-                  {emoji ?? "🎮"}
-                </CoverPlaceholder>
-              )}
+        {games.map(({ id, title, coverImage, emoji }) => {
+          const isCurrent = id === currentGameId;
 
-              <GameName>{gameTitle}</GameName>
-            </GameCard>
-          </li>
-        ))}
+          return (
+            <li key={id}>
+              <GameCard
+                as={isCurrent ? "div" : "a"}
+                href={isCurrent ? undefined : `/${id}/`}
+                aria-current={isCurrent ? "page" : undefined}
+              >
+                {coverImage ? (
+                  <Cover src={coverImage} alt="" loading="lazy" />
+                ) : (
+                  <CoverPlaceholder aria-hidden="true">
+                    {emoji ?? "🎮"}
+                  </CoverPlaceholder>
+                )}
+
+                <GameName>{title}</GameName>
+                {isCurrent && <GameName>{text.current}</GameName>}
+              </GameCard>
+            </li>
+          );
+        })}
       </NextGamesGrid>
     </NextGamesSection>
   );
