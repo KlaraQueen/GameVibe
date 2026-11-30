@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import GameName from "../../../components/GameName";
 import games from "../../../data/games";
 import gameSearchLabels from "../../../data/gameSearchLabels";
 import {
@@ -59,9 +60,9 @@ export default function GameSearch({ language }) {
           {matches.length === 0 ? (
             <EmptyMessage role="status">{text.empty}</EmptyMessage>
           ) : (
-            matches.map(({ id, title }) => (
-              <ResultLink key={id} href={`/${id}/`}>
-                {title}
+            matches.map((game) => (
+              <ResultLink key={game.id} href={`/${game.id}/`}>
+                <GameName game={game} />
               </ResultLink>
             ))
           )}
