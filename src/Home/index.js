@@ -7,7 +7,7 @@ import { Content, HomeLayout, HomePanel } from "./styled";
 export default function Home() {
   return (
     <HomeLayout>
-      <Header />
+      <Header showActions={false} />
 
       <HomePanel>
         <Sidebar />

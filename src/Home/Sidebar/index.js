@@ -1,30 +1,34 @@
 import games from "../../data/games";
+import sidebarLabels from "../../data/sidebarLabels";
 import { useLanguage } from "../../Language";
-import { Menu, MenuLink, MenuNav, MenuToggle } from "./styled";
+import LanguagePicker from "../Header/LanguagePicker";
+import Login from "../Header/Login";
+import {
+  AccountRow,
+  CatalogLink,
+  LanguageRow,
+  Menu,
+  MenuChevron,
+  MenuIcon,
+  MenuLink,
+  MenuLinks,
+  MenuToggle,
+} from "./styled";
 
 export default function Sidebar() {
-  const { language, text } = useLanguage();
-  const menuLabel = language === "pl" ? "Menu" : "Menu";
-
-  function closeMenu(event) {
-    const menu = event.currentTarget.closest("details");
-
-    if (menu) {
-      menu.open = false;
-    }
-  }
+  const { language } = useLanguage();
+  const text = sidebarLabels[language] ?? sidebarLabels.pl;
 
   return (
     <Menu>
       <MenuToggle>
-        <span aria-hidden="true">☰</span>
-        <span>{menuLabel}</span>
+        <MenuIcon aria-hidden="true">☰</MenuIcon>
+        {text.menu}
+        <MenuChevron aria-hidden="true" />
       </MenuToggle>
 
-      <MenuNav aria-label={language === "pl" ? "Nawigacja" : "Navigation"}>
-        <MenuLink href="#gry" onClick={closeMenu}>
-          {text.games}
-        </MenuLink>
+      <MenuLinks aria-label={text.navigation}>
+        <CatalogLink href="#gry">{text.games}</CatalogLink>
 
         {games.map(({ id, title }) => (
           <MenuLink key={id} href={`/${id}/`}>
@@ -32,10 +36,16 @@ export default function Sidebar() {
           </MenuLink>
         ))}
 
-        <MenuLink href="#info-title" onClick={closeMenu}>
-          {text.about}
-        </MenuLink>
-      </MenuNav>
+        <MenuLink href="#info-title">{text.about}</MenuLink>
+      </MenuLinks>
+
+      <AccountRow>
+        <Login />
+      </AccountRow>
+
+      <LanguageRow>
+        <LanguagePicker compact />
+      </LanguageRow>
     </Menu>
   );
 }
