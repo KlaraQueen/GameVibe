@@ -5,6 +5,7 @@ const games = [
     year: 2026,
     emoji: "🍣",
     coverImage: "/images/sushi-conveyor.png",
+    icon: "/images/sushi-conveyor-icon.png",
     webUrl: "/sushi-conveyor/play/",
     playStoreUrl:
       "https://play.google.com/store/apps/details?id=com.sushiconveyor.game",

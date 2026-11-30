@@ -1,3 +1,4 @@
+import GameName from "../../components/GameName";
 import {
   Actions,
   Description,
@@ -9,7 +10,7 @@ import {
 } from "./styled";
 
 export default function GameDetails({ game, language, text, views }) {
-  const { title, year, about, description, playStoreUrl } = game;
+  const { year, about, description, playStoreUrl } = game;
   const summary =
     about?.[language] ??
     description?.[language] ??
@@ -19,7 +20,9 @@ export default function GameDetails({ game, language, text, views }) {
 
   return (
     <Details aria-labelledby="game-title">
-      <GameTitle id="game-title">{title}</GameTitle>
+      <GameTitle id="game-title">
+        <GameName game={game} />
+      </GameTitle>
 
       {year && (
         <Year>

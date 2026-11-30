@@ -1,3 +1,4 @@
+import GameName from "../../../components/GameName";
 import { useLanguage } from "../../../Language";
 import {
   Card,
@@ -12,7 +13,7 @@ import {
 
 export default function GameCard({ game }) {
   const { language } = useLanguage();
-  const { id, title, emoji, coverImage } = game;
+  const { id, emoji, coverImage } = game;
 
   return (
     <Card>
@@ -26,7 +27,10 @@ export default function GameCard({ game }) {
         </Cover>
 
         <Details>
-          <Title>{title}</Title>
+          <Title>
+            <GameName game={game} />
+          </Title>
+
           <PlayLabel>{language === "pl" ? "Zagraj →" : "Play →"}</PlayLabel>
         </Details>
       </CardLink>

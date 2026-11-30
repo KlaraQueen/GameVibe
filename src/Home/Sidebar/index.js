@@ -1,3 +1,4 @@
+import GameName from "../../components/GameName";
 import games from "../../data/games";
 import sidebarLabels from "../../data/sidebarLabels";
 import { useLanguage } from "../../Language";
@@ -30,13 +31,11 @@ export default function Sidebar() {
       <MenuLinks aria-label={text.navigation}>
         <CatalogLink href="#gry">{text.games}</CatalogLink>
 
-        {games.map(({ id, title }) => (
-          <MenuLink key={id} href={`/${id}/`}>
-            {title}
+        {games.map((game) => (
+          <MenuLink key={game.id} href={`/${game.id}/`}>
+            <GameName game={game} />
           </MenuLink>
         ))}
-
-        <MenuLink href="#info-title">{text.about}</MenuLink>
       </MenuLinks>
 
       <AccountRow>

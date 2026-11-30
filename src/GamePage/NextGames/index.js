@@ -1,9 +1,10 @@
+import GameName from "../../components/GameName";
 import games from "../../data/games";
 import {
   Cover,
   CoverPlaceholder,
   GameCard,
-  GameName,
+  GameName as CardTitle,
   NextGamesGrid,
   NextGamesSection,
   NextGamesTitle,
@@ -17,7 +18,8 @@ export default function NextGames({ currentGameId, text }) {
       <NextGamesTitle id="game-list-title">{text.games}</NextGamesTitle>
 
       <NextGamesGrid>
-        {games.map(({ id, title, coverImage, emoji }) => {
+        {games.map((game) => {
+          const { id, coverImage, emoji } = game;
           const isCurrent = id === currentGameId;
 
           return (
@@ -35,8 +37,11 @@ export default function NextGames({ currentGameId, text }) {
                   </CoverPlaceholder>
                 )}
 
-                <GameName>{title}</GameName>
-                {isCurrent && <GameName>{text.current}</GameName>}
+                <CardTitle>
+                  <GameName game={game} />
+                </CardTitle>
+
+                {isCurrent && <CardTitle>{text.current}</CardTitle>}
               </GameCard>
             </li>
           );
