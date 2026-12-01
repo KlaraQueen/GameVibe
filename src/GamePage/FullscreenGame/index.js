@@ -1,64 +1,26 @@
-import { useEffect, useRef, useState } from "react";
-import { Controls, FullscreenButton, GameFrame, Notice } from "./styled";
+import { FullscreenButton, GameFrame, ScrollLock } from "./styled";
+import useFullscreen from "./useFullscreen";
 
 export default function FullscreenGame({ children, language = "pl" }) {
-  const frameRef = useRef(null);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const [hasError, setHasError] = useState(false);
-  const isEnglish = language === "en";
+  const { frameRef, viewportFullscreen, isExpanded, toggleFullscreen } =
+    useFullscreen();
 
-  useEffect(() => {
-    function syncFullscreen() {
-      setIsFullscreen(document.fullscreenElement === frameRef.current);
-    }
-
-    document.addEventListener("fullscreenchange", syncFullscreen);
-    return () => {
-      document.removeEventListener("fullscreenchange", syncFullscreen);
-    };
-  }, []);
-
-  async function toggleFullscreen() {
-    setHasError(false);
-
-    try {
-      if (document.fullscreenElement === frameRef.current) {
-        await document.exitFullscreen();
-      } else {
-        await frameRef.current.requestFullscreen();
-      }
-    } catch {
-      setHasError(true);
-    }
-  }
-
-  const buttonLabel = isFullscreen
-    ? isEnglish
-      ? "Exit fullscreen"
-      : "Zakończ pełny ekran"
-    : isEnglish
-      ? "Fullscreen"
-      : "Pełny ekran";
+  const labels =
+    language === "en"
+      ? { open: "Fullscreen", close: "Exit fullscreen" }
+      : { open: "Pełny ekran", close: "Zakończ pełny ekran" };
 
   return (
-    <GameFrame ref={frameRef}>
+    <GameFrame ref={frameRef} $viewportFullscreen={viewportFullscreen}>
+      {viewportFullscreen && <ScrollLock />}
       {children}
 
-      {document.fullscreenEnabled && (
-        <Controls>
-          {hasError && (
-            <Notice role="status">
-              {isEnglish
-                ? "Could not change fullscreen mode."
-                : "Nie udało się zmienić trybu pełnoekranowego."}
-            </Notice>
-          )}
-
-          <FullscreenButton type="button" onClick={toggleFullscreen}>
-            {buttonLabel}
-          </FullscreenButton>
-        </Controls>
-      )}
+      <FullscreenButton
+        type="button"
+        $expanded={isExpanded}
+        aria-label={isExpanded ? labels.close : labels.open}
+        onClick={toggleFullscreen}
+      />
     </GameFrame>
   );
 }
