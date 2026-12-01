@@ -2,13 +2,10 @@ import styled from "styled-components";
 
 export const SearchWrap = styled.div`
   position: relative;
-  flex: 0 1 420px;
   width: 100%;
+  max-width: 420px;
   min-width: 0;
-
-  @media (max-width: 540px) {
-    flex-basis: 100%;
-  }
+  justify-self: center;
 `;
 
 export const SearchBox = styled.div`

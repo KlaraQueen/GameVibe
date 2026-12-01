@@ -1,5 +1,4 @@
 import gamePageLabels from "../data/gamePageLabels";
-import Header from "../Home/Header";
 import { useLanguage } from "../Language";
 import AdSlot from "./AdSlot";
 import FullscreenGame from "./FullscreenGame";
@@ -15,8 +14,6 @@ export default function GamePage({ game }) {
 
   return (
     <Page>
-      <Header />
-
       <Board>
         <PlayPanel aria-labelledby="game-title">
           <FullscreenGame language={language}>

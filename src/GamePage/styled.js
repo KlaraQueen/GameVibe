@@ -1,14 +1,7 @@
 import styled from "styled-components";
 
 export const Page = styled.div`
-  width: min(calc(100% - 32px), 1760px);
-  margin-inline: auto;
-  padding-block: 10px 24px;
-
-  @media (max-width: 600px) {
-    width: calc(100% - 20px);
-    padding-block-start: 8px;
-  }
+  min-width: 0;
 `;
 
 export const Board = styled.div`

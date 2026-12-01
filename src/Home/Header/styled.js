@@ -1,17 +1,42 @@
 import styled from "styled-components";
 
 export const HeaderBar = styled.header`
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(42%, 420px) minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem 1rem;
+  gap: 8px 12px;
   min-width: 0;
   padding: 0.7rem clamp(0.75rem, 2.5vw, 1.2rem);
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: ${({ theme }) => theme.radii.card};
   background: ${({ theme }) => theme.colors.surface};
   box-shadow: ${({ theme }) => theme.shadows.panel};
+
+  > :first-child {
+    justify-self: start;
+  }
+
+  > :nth-child(3) {
+    justify-self: end;
+    min-width: 0;
+  }
+
+  @media (max-width: 900px) {
+    grid-template-columns: auto minmax(0, 1fr);
+
+    > :nth-child(3) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 480px) {
+    gap: 8px;
+    padding-inline: 8px;
+
+    > :first-child {
+      column-gap: 6px;
+    }
+  }
 `;
 
 export const Brand = styled.div`

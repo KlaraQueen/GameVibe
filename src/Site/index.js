@@ -3,7 +3,9 @@ import Footer from "../components/Footer";
 import games from "../data/games";
 import GamePage from "../GamePage";
 import Home from "../Home";
-import { SiteLayout } from "./styled";
+import Header from "../Home/Header";
+import Sidebar from "../Home/Sidebar";
+import { SiteBody, SiteContent, SiteLayout, SiteShell } from "./styled";
 
 export default function Site() {
   const path = window.location.pathname.replace(/\/+$/, "");
@@ -19,7 +21,15 @@ export default function Site() {
 
   return (
     <SiteLayout>
-      {content}
+      <SiteShell>
+        <Header />
+
+        <SiteBody>
+          <Sidebar />
+          <SiteContent>{content}</SiteContent>
+        </SiteBody>
+      </SiteShell>
+
       <Footer />
     </SiteLayout>
   );

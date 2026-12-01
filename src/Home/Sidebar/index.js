@@ -29,8 +29,7 @@ export default function Sidebar() {
       </MenuToggle>
 
       <MenuLinks aria-label={text.navigation}>
-        <CatalogLink href="#gry">{text.games}</CatalogLink>
-
+        <CatalogLink href="/#gry">{text.games}</CatalogLink>
         {games.map((game) => (
           <MenuLink key={game.id} href={`/${game.id}/`}>
             <GameName game={game} />

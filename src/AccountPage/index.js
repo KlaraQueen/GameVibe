@@ -1,6 +1,5 @@
 import accountLabels from "../data/accountLabels";
 import myGamesLabels from "../data/myGamesLabels";
-import Header from "../Home/Header";
 import { useLanguage } from "../Language";
 import MyGames from "./MyGames";
 import Profile from "./Profile";
@@ -16,8 +15,6 @@ export default function AccountPage() {
 
   return (
     <AccountShell>
-      <Header />
-
       <AccountMain aria-labelledby="account-title">
         <a href="/#gry">{text.back}</a>
         <h1 id="account-title">{text.title}</h1>

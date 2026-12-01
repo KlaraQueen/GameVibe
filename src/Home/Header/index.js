@@ -1,8 +1,5 @@
 import { useLanguage } from "../../Language";
 import GameSearch from "./GameSearch";
-import HeaderActions from "./HeaderActions";
-import LanguagePicker from "./LanguagePicker";
-import Login from "./Login";
 import {
   Brand,
   BrandMark,
@@ -12,7 +9,7 @@ import {
   HeaderBar,
 } from "./styled";
 
-export default function Header({ showActions = true }) {
+export default function Header() {
   const { language, text } = useLanguage();
 
   return (
@@ -28,13 +25,6 @@ export default function Header({ showActions = true }) {
       </Brand>
 
       <GameSearch language={language} />
-
-      {showActions && (
-        <HeaderActions>
-          <LanguagePicker />
-          <Login />
-        </HeaderActions>
-      )}
     </HeaderBar>
   );
 }
