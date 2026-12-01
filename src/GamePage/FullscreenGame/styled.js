@@ -59,24 +59,23 @@ export const FullscreenButton = styled.button`
 
   &::before {
     content: "";
-    width: 18px;
-    height: 18px;
-    background: currentColor;
-    clip-path: ${({ $expanded }) =>
-      $expanded
-        ? `polygon(
-            0 5px, 5px 5px, 5px 0, 7px 0, 7px 7px, 0 7px,
-            0 11px, 7px 11px, 7px 18px, 5px 18px, 5px 13px, 0 13px,
-            0 18px, 18px 18px, 18px 13px, 13px 13px, 13px 18px,
-            11px 18px, 11px 11px, 18px 11px, 18px 7px, 11px 7px,
-            11px 0, 13px 0, 13px 5px, 18px 5px, 18px 0, 0 0
-          )`
-        : `polygon(
-            0 0, 7px 0, 7px 2px, 2px 2px, 2px 7px, 0 7px,
-            0 11px, 2px 11px, 2px 16px, 7px 16px, 7px 18px,
-            11px 18px, 11px 16px, 16px 16px, 16px 11px, 18px 11px,
-            18px 7px, 16px 7px, 16px 2px, 11px 2px, 11px 0
-          )`};
+    width: 20px;
+    height: 20px;
+    background:
+      linear-gradient(currentColor 0 0) 0 var(--top-bar) / 7px 2px,
+      linear-gradient(currentColor 0 0) 100% var(--top-bar) / 7px 2px,
+      linear-gradient(currentColor 0 0) 0 var(--bottom-bar) / 7px 2px,
+      linear-gradient(currentColor 0 0) 100% var(--bottom-bar) / 7px 2px,
+      linear-gradient(currentColor 0 0) var(--left-bar) 0 / 2px 7px,
+      linear-gradient(currentColor 0 0) var(--right-bar) 0 / 2px 7px,
+      linear-gradient(currentColor 0 0) var(--left-bar) 100% / 2px 7px,
+      linear-gradient(currentColor 0 0) var(--right-bar) 100% / 2px 7px;
+    background-repeat: no-repeat;
+
+    --top-bar: ${({ $expanded }) => ($expanded ? "5px" : "0")};
+    --bottom-bar: ${({ $expanded }) => ($expanded ? "13px" : "18px")};
+    --left-bar: ${({ $expanded }) => ($expanded ? "5px" : "0")};
+    --right-bar: ${({ $expanded }) => ($expanded ? "13px" : "18px")};
   }
 
   @media (hover: hover) {
