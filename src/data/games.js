@@ -23,7 +23,7 @@ const games = [
     title: "Robot Defense",
     year: 2026,
     emoji: "🤖",
-    coverImage: "/robot-defense/play/images/boards/river-crossing.png",
+    coverImage: "/images/robot-defense-cover.png",
     icon: "/robot-defense/play/images/robots/spring-robot.png",
     webUrl: "/robot-defense/play/",
     description: {
