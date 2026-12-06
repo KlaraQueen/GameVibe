@@ -13,6 +13,11 @@ import useMyGames from "./useMyGames";
 
 export default function MyGames({ uid, text }) {
   const { status, saves } = useMyGames(uid);
+  const english = document.documentElement.lang === "en";
+  const lastScoreLabel =
+    text.lastScore ?? (english ? "Last score" : "Ostatni wynik");
+  const nextWaveLabel = english ? "Next wave" : "Następna fala";
+
   const entries = games.flatMap((game) => {
     const save = saves.find((item) => item.id === game.id);
     return save ? [{ game, save }] : [];
@@ -36,15 +41,32 @@ export default function MyGames({ uid, text }) {
 
       {entries.length > 0 && (
         <SavedGamesList>
-          {entries.map(({ game, save }) => (
-            <GameItem key={game.id}>
-              <GameName>{game.title}</GameName>
-              <GameDetails>
-                {text.level} {save.round} · {text.record} {save.bestScore}
-              </GameDetails>
-              <ResumeLink href={`/${game.id}/`}>{text.resume}</ResumeLink>
-            </GameItem>
-          ))}
+          {entries.map(({ game, save }) => {
+            const isRobotDefense = game.id === "robot-defense";
+            const resumeUrl = isRobotDefense
+              ? `${game.webUrl}?continue=1`
+              : `/${game.id}/`;
+
+            return (
+              <GameItem key={game.id}>
+                <GameName>{game.title}</GameName>
+
+                <GameDetails>
+                  {isRobotDefense ? nextWaveLabel : text.level} {save.round}
+                  {" · "}
+                  {text.record} {save.bestScore}
+                  {isRobotDefense && (
+                    <>
+                      {" · "}
+                      {lastScoreLabel} {save.score}
+                    </>
+                  )}
+                </GameDetails>
+
+                <ResumeLink href={resumeUrl}>{text.resume}</ResumeLink>
+              </GameItem>
+            );
+          })}
         </SavedGamesList>
       )}
     </GamesPanel>
