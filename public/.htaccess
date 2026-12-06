@@ -1,5 +1,7 @@
 RewriteEngine On
 
+RewriteRule ^robot-defense/polityka-prywatnosci/?$ /index.html [L]
+RewriteRule ^konto/?$ /index.html [L]
+
 RewriteCond %{DOCUMENT_ROOT}/$1/play/index.html -f
 RewriteRule ^([a-z0-9-]+)/?$ /index.html [L]
-RewriteRule ^konto/?$ /index.html [L]
