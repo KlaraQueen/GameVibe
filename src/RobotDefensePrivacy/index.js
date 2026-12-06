@@ -16,12 +16,11 @@ export default function RobotDefensePrivacy() {
         </Heading>
 
         <p>
-          Ta polityka dotyczy aplikacji <strong>Robot Defense na Androida</strong>{" "}
-          (<code>pl.gamevibe.robotdefense</code>). Zasady logowania i zapisu
+          Ta polityka dotyczy aplikacji{" "}
+          <strong>Robot Defense na Androida</strong> (
+          <code>pl.gamevibe.robotdefense</code>). Zasady logowania i zapisu
           postępu w grze przeglądarkowej opisuje{" "}
-          <a href="/polityka-prywatnosci/">
-            polityka prywatności GameVibe
-          </a>.
+          <a href="/polityka-prywatnosci/">polityka prywatności GameVibe</a>.
         </p>
 
         <Section>
@@ -43,10 +42,10 @@ export default function RobotDefensePrivacy() {
             postępu na koncie Firebase.
           </p>
           <p>
-            Dane lokalne pozostają na urządzeniu do czasu ich usunięcia.
-            Możesz je wyczyścić w ustawieniach Androida w sekcji{" "}
-            <strong>Robot Defense → Pamięć → Wyczyść dane</strong>.
-            Spowoduje to utratę lokalnego rekordu i ustawień.
+            Dane lokalne pozostają na urządzeniu do czasu ich usunięcia. Możesz
+            je wyczyścić w ustawieniach Androida w sekcji{" "}
+            <strong>Robot Defense → Pamięć → Wyczyść dane</strong>. Spowoduje to
+            utratę lokalnego rekordu i ustawień.
           </p>
         </Section>
 
@@ -56,10 +55,9 @@ export default function RobotDefensePrivacy() {
             Aplikacja korzysta z Google AdMob do wyświetlania i pomiaru reklam,
             w tym reklam z nagrodą. Pakiet reklamowy Google może przetwarzać
             adres IP, informacje o interakcjach z aplikacją i reklamami, dane
-            diagnostyczne oraz identyfikatory urządzenia lub konta, zależnie
-            od konfiguracji i ustawień urządzenia. Dane mogą służyć
-            dostarczaniu i pomiarowi reklam, diagnostyce oraz zapobieganiu
-            nadużyciom.
+            diagnostyczne oraz identyfikatory urządzenia lub konta, zależnie od
+            konfiguracji i ustawień urządzenia. Dane mogą służyć dostarczaniu i
+            pomiarowi reklam, diagnostyce oraz zapobieganiu nadużyciom.
           </p>
           <p>
             Gdy przetwarzanie do danego celu reklamowego wymaga zgody, podstawą
@@ -77,7 +75,9 @@ export default function RobotDefensePrivacy() {
         </Section>
 
         <Section>
-          <SectionHeading>Odbiorcy danych i przekazywanie poza EOG</SectionHeading>
+          <SectionHeading>
+            Odbiorcy danych i przekazywanie poza EOG
+          </SectionHeading>
           <p>
             Dane reklamowe mogą otrzymywać Google i dostawcy technologii
             uczestniczący w obsłudze reklam. Korespondencję może przetwarzać
@@ -89,8 +89,9 @@ export default function RobotDefensePrivacy() {
             mechanizmach przekazywania danych znajdziesz w{" "}
             <a href="https://policies.google.com/privacy?hl=pl">
               polityce prywatności Google
-            </a>. O informacje dotyczące zabezpieczeń i sposobu uzyskania
-            ich kopii możesz poprosić administratorkę.
+            </a>
+            . O informacje dotyczące zabezpieczeń i sposobu uzyskania ich kopii
+            możesz poprosić administratorkę.
           </p>
         </Section>
 
@@ -99,17 +100,18 @@ export default function RobotDefensePrivacy() {
           <p>
             Jeśli do nas napiszesz, przetwarzamy Twój adres e-mail i treść
             wiadomości przez czas potrzebny do obsługi sprawy. Podstawą jest
-            prawnie uzasadniony interes w obsłudze korespondencji zgodnie
-            z art. 6 ust. 1 lit. f RODO. Dane możemy zachować dłużej, jeśli jest
-            to potrzebne do wykonania obowiązku prawnego lub ustalenia,
-            dochodzenia albo obrony roszczeń.
+            prawnie uzasadniony interes w obsłudze korespondencji zgodnie z art.
+            6 ust. 1 lit. f RODO. Dane możemy zachować dłużej, jeśli jest to
+            potrzebne do wykonania obowiązku prawnego lub ustalenia, dochodzenia
+            albo obrony roszczeń.
           </p>
           <p>
-            Okresy przechowywania danych przez Google zależą od rodzaju danych
-            i celu ich przetwarzania. Szczegóły opisuje{" "}
+            Okresy przechowywania danych przez Google zależą od rodzaju danych i
+            celu ich przetwarzania. Szczegóły opisuje{" "}
             <a href="https://policies.google.com/technologies/retention?hl=pl">
               informacja Google o przechowywaniu danych
-            </a>.
+            </a>
+            .
           </p>
         </Section>
 
@@ -117,10 +119,9 @@ export default function RobotDefensePrivacy() {
           <SectionHeading>Twoje prawa</SectionHeading>
           <p>
             Możesz poprosić o dostęp do danych, ich sprostowanie, usunięcie lub
-            ograniczenie przetwarzania. W przypadkach przewidzianych przez
-            RODO możesz także wnieść sprzeciw albo zażądać przeniesienia
-            danych. Masz prawo złożyć skargę do Prezesa Urzędu Ochrony Danych
-            Osobowych.
+            ograniczenie przetwarzania. W przypadkach przewidzianych przez RODO
+            możesz także wnieść sprzeciw albo zażądać przeniesienia danych. Masz
+            prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.
           </p>
           <p>
             Wnioski dotyczące danych przetwarzanych przez GameVibe kieruj na{" "}
@@ -132,4 +133,4 @@ export default function RobotDefensePrivacy() {
       </Content>
     </Page>
   );
-}S
+}
